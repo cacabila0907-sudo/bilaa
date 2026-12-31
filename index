@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kejutan Untuk Reza ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-main: #FFFBEB;
+      --bg-card: #FFFFFF;
+      --yellow-soft: #FEF3C7;
+      --yellow-mid: #FDE68A;
+      --yellow-accent: #F59E0B;
+      --yellow-deep: #D97706;
+      --text-main: #451A03;
+      --text-muted: #78350F;
+      --shadow: 0 14px 34px rgba(217, 119, 6, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100dvh;
+      font-family: 'Nunito', sans-serif;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 15% 15%, #FEF08A 0%, transparent 40%),
+        radial-gradient(circle at 85% 80%, #FDE68A 0%, transparent 45%),
+        var(--bg-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .hearts-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -40px;
+      font-size: 18px;
+      opacity: 0.45;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(0.9);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.5;
+      }
+      85% {
+        opacity: 0.45;
+      }
+      100% {
+        transform: translateY(-110vh) rotate(24deg) scale(1.15);
+        opacity: 0;
+      }
+    }
+
+    .container {
+      width: 100%;
+      max-width: 440px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 2px solid var(--yellow-mid);
+      border-radius: 28px;
+      padding: 28px 22px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      position: relative;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeSlide 0.36s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--yellow-soft);
+      color: var(--yellow-deep);
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 0.4px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      border: 1px solid var(--yellow-mid);
+    }
+
+    h1, h2 {
+      font-family: 'Fredoka', sans-serif;
+      color: var(--text-main);
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 27px;
+    }
+
+    h2 {
+      font-size: 23px;
+    }
+
+    p {
+      color: var(--text-muted);
+      font-size: 15px;
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .mascot {
+      width: 132px;
+      height: 132px;
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: bob 2.6s ease-in-out infinite;
+    }
+
+    @keyframes bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 18px;
+      padding: 14px 20px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 17px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #FBBF24, #F59E0B);
+      color: #451A03;
+      box-shadow: 0 8px 18px rgba(245, 158, 11, 0.32);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 11px 22px rgba(245, 158, 11, 0.38);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      background: var(--yellow-soft);
+      color: var(--text-main);
+      border: 1.5px solid var(--yellow-mid);
+      margin-top: 10px;
+    }
+
+    .pin-dots {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 14px 0 8px;
+    }
+
+    .pin-dot {
+      width: 36px;
+      height: 44px;
+      border-radius: 12px;
+      border: 2px solid var(--yellow-mid);
+      background: var(--yellow-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--yellow-deep);
+      transition: all 0.15s ease;
+    }
+
+    .pin-dot.filled {
+      background: #FDE047;
+      border-color: var(--yellow-accent);
+      transform: scale(1.04);
+    }
+
+    .pin-hint {
+      font-size: 12.5px;
+      color: var(--yellow-deep);
+      font-weight: 700;
+      min-height: 20px;
+      margin-bottom: 12px;
+    }
+
+    .shake {
+      animation: shakeAnim 0.35s ease;
+    }
+
+    @keyframes shakeAnim {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .key-btn {
+      height: 52px;
+      border-radius: 15px;
+      border: 1.5px solid var(--yellow-mid);
+      background: #FFFDF5;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .key-btn:hover {
+      background: var(--yellow-soft);
+    }
+
+    .key-btn:active {
+      transform: scale(0.95);
+    }
+
+    .tease-area {
+      position: relative;
+      min-height: 118px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    #btn-nggak {
+      width: auto;
+      padding: 11px 22px;
+      font-size: 15px;
+      background: #FEF3C7;
+      color: #78350F;
+      border: 1.5px solid #F59E0B;
+      border-radius: 14px;
+      cursor: pointer;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      transition: transform 0.18s ease;
+    }
+
+    .letter-box {
+      text-align: left;
+      background: #FFFDF7;
+      border: 1.5px dashed var(--yellow-accent);
+      border-radius: 20px;
+      padding: 18px 16px;
+      max-height: 270px;
+      overflow-y: auto;
+      margin-bottom: 18px;
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: var(--text-main);
+    }
+
+    .letter-box p {
+      margin-bottom: 12px;
+      color: var(--text-main);
+      font-size: 14.5px;
+    }
+
+    .letter-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .step-indicator {
+      margin-top: 14px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #B45309;
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts-bg" id="heartsBg"></div>
+
+  <main class="container">
+    <section class="card">
+      <!-- Halaman 1: Kunci Password -->
+      <div class="screen active" id="screen-1">
+        <span class="badge">🔒 KHUSUS REZA</span>
+        <div class="mascot" aria-hidden="true">
+          <svg viewBox="0 0 140 140" width="126" height="126">
+            <circle cx="70" cy="76" r="46" fill="#FDE68A" stroke="#D97706" stroke-width="3" />
+            <circle cx="38" cy="36" r="14" fill="#FBBF24" stroke="#D97706" stroke-width="3" />
+            <circle cx="102" cy="36" r="14" fill="#FBBF24" stroke="#D97706" stroke-width="3" />
+            <circle cx="54" cy="72" r="5.5" fill="#451A03" />
+            <circle cx="86" cy="72" r="5.5" fill="#451A03" />
+            <circle cx="52" cy="70" r="2" fill="#FFFFFF" />
+            <circle cx="84" cy="70" r="2" fill="#FFFFFF" />
+            <ellipse cx="43" cy="83" rx="6" ry="4" fill="#FCA5A5" opacity="0.7" />
+            <ellipse cx="97" cy="83" rx="6" ry="4" fill="#FCA5A5" opacity="0.7" />
+            <path d="M62 84 Q70 91 78 84" fill="none" stroke="#451A03" stroke-width="3" stroke-linecap="round" />
+            <rect x="52" y="96" width="36" height="24" rx="6" fill="#F59E0B" stroke="#78350F" stroke-width="2.5" />
+            <circle cx="70" cy="107" r="4" fill="#FFFBEB" />
+            <rect x="68.5" y="109" width="3" height="6" rx="1.5" fill="#FFFBEB" />
+          </svg>
+        </div>
+        <h1>Halo, Reza!</h1>
+        <p>Ada kejutan kecil buat kamu. Masukkan tanggal jadian kita (6 angka: <strong>DDMMYY</strong>) buat ngebuka pintunya.</p>
+
+        <div class="pin-dots" id="pinDots">
+          <div class="pin-dot"></div>
+          <div class="pin-dot"></div>
+          <div class="pin-dot"></div>
+          <div class="pin-dot"></div>
+          <div class="pin-dot"></div>
+          <div class="pin-dot"></div>
+        </div>
+        <div class="pin-hint" id="pinHint">Petunjuk: 02 September 2026 → 020926</div>
+
+        <div class="keypad" id="keypad">
+          <button class="key-btn" data-key="1">1</button>
+          <button class="key-btn" data-key="2">2</button>
+          <button class="key-btn" data-key="3">3</button>
+          <button class="key-btn" data-key="4">4</button>
+          <button class="key-btn" data-key="5">5</button>
+          <button class="key-btn" data-key="6">6</button>
+          <button class="key-btn" data-key="7">7</button>
+          <button class="key-btn" data-key="8">8</button>
+          <button class="key-btn" data-key="9">9</button>
+          <button class="key-btn" data-key="clear">C</button>
+          <button class="key-btn" data-key="0">0</button>
+          <button class="key-btn" data-key="del">⌫</button>
+        </div>
+        <div class="step-indicator">Halaman 1 dari 8</div>
+      </div>
+
+      <!-- Halaman 2: Sambutan -->
+      <div class="screen" id="screen-2">
+        <span class="badge">✨ TERBUKA!</span>
+        <div class="mascot" aria-hidden="true">
+          <svg viewBox="0 0 140 140" width="126" height="126">
+            <circle cx="70" cy="74" r="46" fill="#FEF08A" stroke="#D97706" stroke-width="3" />
+            <polygon points="34,32 42,20 50,32" fill="#F59E0B" />
+            <polygon points="90,32 98,20 106,32" fill="#F59E0B" />
+            <path d="M48 70 Q54 64 60 70" fill="none" stroke="#451A03" stroke-width="3" stroke-linecap="round" />
+            <path d="M80 70 Q86 64 92 70" fill="none" stroke="#451A03" stroke-width="3" stroke-linecap="round" />
+            <path d="M58 84 Q70 96 82 84 Z" fill="#FB7185" stroke="#451A03" stroke-width="2.5" />
+            <path d="M70 40 C64 32 54 36 58 44 C61 49 70 54 70 54 C70 54 79 49 82 44 C86 36 76 32 70 40 Z" fill="#F43F5E" />
+          </svg>
+        </div>
+        <h2>Yeay, Kamu Berhasil Masuk!</h2>
+        <p>Dari <strong>02 September 2026</strong> sampai sekarang, setiap hari bareng kamu selalu punya cerita seru. Lanjut yuk ke halaman berikutnya~</p>
+        <button class="btn btn-primary" onclick="goToScreen(3)">Lanjut →</button>
+        <div class="step-indicator">Halaman 2 dari 8</div>
+      </div>
+
+      <!-- Halaman 3: Pertanyaan Usil -->
+      <div class="screen" id="screen-3">
+        <span class="badge">💛 PERTANYAAN PENTING</span>
+        <div class="mascot" aria-hidden="true">
+          <svg viewBox="0 0 140 140" width="126" height="126">
+            <circle cx="70" cy="75" r="45" fill="#FDE68A" stroke="#D97706" stroke-width="3" />
+            <circle cx="53" cy="70" r="5" fill="#451A03" />
+            <circle cx="87" cy="70" r="5" fill="#451A03" />
+            <path d="M59 86 Q70 92 81 86" fill="none" stroke="#451A03" stroke-width="3" stroke-linecap="round" />
+            <path d="M24 62 Q16 54 24 46 Q32 54 24 62 Z" fill="#F43F5E" />
+            <path d="M116 62 Q108 54 116 46 Q124 54 116 62 Z" fill="#F43F5E" />
+          </svg>
+        </div>
+        <h2>Reza sayang banget nggak sama aku?</h2>
+        <p>Jawab jujur ya, jangan coba-coba pencet tombol yang nggak-nggak 😄</p>
+
+        <div class="tease-area" id="teaseArea">
+          <button class="btn btn-primary" onclick="goToScreen(4)">Sayang Banget! 🥰</button>
+          <button id="btn-nggak" type="button">Nggak ah 😜</button>
+        </div>
+        <div class="step-indicator">Halaman 3 dari 8</div>
+      </div>
+
+      <!-- Halaman 4: Apresiasi -->
+      <div class="screen" id="screen-4">
+        <span class="badge">🌟 MAKASIH REZA</span>
+        <div class="mascot" aria-hidden="true">
+          <svg viewBox="0 0 140 140" width="126" height="126">
+            <circle cx="70" cy="75" r="45" fill="#FEF08A" stroke="#D97706" stroke-width="3" />
+            <circle cx="53" cy="70" r="5" fill="#451A03" />
+            <circle cx="87" cy="70" r="5" fill="#451A03" />
+            <path d="M58 83 Q70 94 82 83" fill="none" stroke="#451A03" stroke-width="3" stroke-linecap="round" />
+            <circle cx="32" cy="94" r="10" fill="#FBBF24" stroke="#D97706" stroke-width="2.5" />
+            <circle cx="108" cy="94" r="10" fill="#FBBF24" stroke="#D97706" stroke-width="2.5" />
+          </svg>
+        </div>
+        <h2>Jawaban Paling Benar!</h2>
+        <p>Makasih udah selalu sabar, dengerin cerita receh aku, dan bikin hari-hari terasa lebih hangat sejak 02 September 2026.</p>
+        <button class="btn btn-primary" onclick="goToScreen(5)">Berikutnya →</button>
+        <div class="step-indicator">Halaman 4 dari 8</div>
+      </div>
+
+      <!-- Halaman 5: Momen Kecil -->
+      <div class="screen" id="screen-5">
+        <span class="badge">☀️ HAL KECIL YANG KUSUKA</span>
+        <div class="mascot" aria-hidden="true">
+          <svg viewBox="0 0 140 140" width="126" height="126">
+            <circle cx="70" cy="72" r="34" fill="#FBBF24" stroke="#D97706" stroke-width="3" />
+            <circle cx="58" cy="68" r="4.5" fill="#451A03" />
+            <circle cx="82" cy="68" r="4.5" fill="#451A03" />
+            <path d="M62 80 Q70 87 78 80" fill="none" stroke="#451A03" stroke-width="3" stroke-linecap="round" />
+            <line x1="70" y1="16" x2="70" y2="28" stroke="#F59E0B" stroke-width="4" stroke-linecap="round" />
+            <line x1="70" y1="116" x2="70" y2="128" stroke="#F59E0B" stroke-width="4" stroke-linecap="round" />
+            <line x1="14" y1="72" x2="26" y2="72" stroke="#F59E0B" stroke-width="4" stroke-linecap="round" />
+            <line x1="114" y1="72" x2="126" y2="72" stroke="#F59E0B" stroke-width="4" stroke-linecap="round" />
+          </svg>
+        </div>
+        <h2>Sederhana Tapi Berarti</h2>
+        <p>Entah itu ngobrol panjang sampai lupa waktu, saling nyemangatin pas capek, atau ketawa bareng hal sepele—semuanya bikin aku bersyukur punya kamu.</p>
+        <button class="btn btn-primary" onclick="goToScreen(6)">Buka Surat Buat Reza 💌</button>
+        <div class="step-indicator">Halaman 5 dari 8</div>
+      </div>
+
+      <!-- Halaman 6: Surat Panjang -->
+      <div class="screen" id="screen-6">
+        <span class="badge">💌 SURAT UNTUK REZA</span>
+        <h2>Untuk Kamu, Reza</h2>
+        <div class="letter-box">
+          <p>Hai Reza,</p>
+          <p>Nggak kerasa ya, sejak tanggal <strong>02 September 2026</strong> kita jalan bareng dan ngelewatin banyak momen yang pelan-pelan jadi kenangan favorit.</p>
+          <p>Makasih udah hadir dengan caramu sendiri. Saat hari lagi rame, capek, atau penuh pikiran, punya tempat pulang cerita kayak kamu itu rasanya menenangkan banget.</p>
+          <p>Ke depannya, semoga kita makin saling ngerti, makin sering ketawa, dan tetap kompak ngejalanin apa pun yang datang. Tetap jadi Reza yang baik dan tulus ya.</p>
+          <p>Selamat menikmati hari-harimu, dan makasih udah jadi bagian dari ceritaku. 💛</p>
+        </div>
+        <button class="btn btn-primary" onclick="goToScreen(7)">Lanjut →</button>
+        <div class="step-indicator">Halaman 6 dari 8</div>
+      </div>
+
+      <!-- Halaman 7: Harapan -->
+      <div class="screen" id="screen-7">
+        <span class="badge">🌈 DOA & HARAPAN</span>
+        <div class="mascot" aria-hidden="true">
+          <svg viewBox="0 0 140 140" width="126" height="126">
+            <circle cx="70" cy="75" r="45" fill="#FDE68A" stroke="#D97706" stroke-width="3" />
+            <circle cx="53" cy="70" r="5" fill="#451A03" />
+            <circle cx="87" cy="70" r="5" fill="#451A03" />
+            <path d="M58 84 Q70 94 82 84" fill="none" stroke="#451A03" stroke-width="3" stroke-linecap="round" />
+            <path d="M98 32 L101 40 L109 43 L101 46 L98 54 L95 46 L87 43 L95 40 Z" fill="#F59E0B" />
+          </svg>
+        </div>
+        <h2>Semoga Selalu Bahagia</h2>
+        <p>Semoga urusan kamu dilancarin, kesehatannya dijaga, rezekinya cukup dan berkah, dan senyumnya nggak pernah ilang.</p>
+        <button class="btn btn-primary" onclick="goToScreen(8)">Halaman Terakhir 🎁</button>
+        <div class="step-indicator">Halaman 7 dari 8</div>
+      </div>
+
+      <!-- Halaman 8: Penutup -->
+      <div class="screen" id="screen-8">
+        <span class="badge">🎁 SELESAI</span>
+        <div class="mascot" aria-hidden="true">
+          <svg viewBox="0 0 140 140" width="126" height="126">
+            <rect x="34" y="54" width="72" height="58" rx="12" fill="#FBBF24" stroke="#78350F" stroke-width="3" />
+            <rect x="28" y="42" width="84" height="16" rx="7" fill="#FDE047" stroke="#78350F" stroke-width="3" />
+            <line x1="70" y1="42" x2="70" y2="112" stroke="#D97706" stroke-width="6" />
+            <path d="M70 42 C58 24 42 32 54 42 Z" fill="#F43F5E" />
+            <path d="M70 42 C82 24 98 32 86 42 Z" fill="#F43F5E" />
+          </svg>
+        </div>
+        <h2>Kejutan Kecil Buat Reza 💛</h2>
+        <p>Website kecil ini kubuat khusus buat kamu (02 September 2026). Kalau mau baca ulang dari awal, tinggal klik tombol di bawah ya!</p>
+        <button class="btn btn-primary" onclick="resetAll()">Ulang Dari Awal 🔄</button>
+        <div class="step-indicator">Halaman 8 dari 8</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const CORRECT_PIN = "020926";
+    let currentPin = "";
+
+    const pinDots = document.querySelectorAll(".pin-dot");
+    const pinHint = document.getElementById("pinHint");
+    const screen1 = document.getElementById("screen-1");
+
+    function renderPin() {
+      pinDots.forEach((dot, idx) => {
+        if (idx < currentPin.length) {
+          dot.textContent = currentPin[idx];
+          dot.classList.add("filled");
+        } else {
+          dot.textContent = "";
+          dot.classList.remove("filled");
+        }
+      });
+    }
+
+    function checkPin() {
+      if (currentPin.length < 6) return;
+      if (currentPin === CORRECT_PIN) {
+        pinHint.textContent = "Tepat sekali! Membuka kejutan...";
+        setTimeout(() => {
+          goToScreen(2);
+        }, 380);
+      } else {
+        pinHint.textContent = "Hmm, bukan itu. Coba ingat tanggal jadian kita (020926)!";
+        screen1.classList.remove("shake");
+        void screen1.offsetWidth;
+        screen1.classList.add("shake");
+        setTimeout(() => {
+          currentPin = "";
+          renderPin();
+        }, 450);
+      }
+    }
+
+    document.getElementById("keypad").addEventListener("click", (e) => {
+      const btn = e.target.closest(".key-btn");
+      if (!btn) return;
+      const key = btn.dataset.key;
+
+      if (key === "clear") {
+        currentPin = "";
+        pinHint.textContent = "Petunjuk: 02 September 2026 → 020926";
+        renderPin();
+        return;
+      }
+
+      if (key === "del") {
+        currentPin = currentPin.slice(0, -1);
+        renderPin();
+        return;
+      }
+
+      if (currentPin.length < 6) {
+        currentPin += key;
+        renderPin();
+        checkPin();
+      }
+    });
+
+    function goToScreen(num) {
+      document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
+      const target = document.getElementById(`screen-${num}`);
+      if (target) target.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function resetAll() {
+      currentPin = "";
+      pinHint.textContent = "Petunjuk: 02 September 2026 → 020926";
+      renderPin();
+      resetTeaseButton();
+      goToScreen(1);
+    }
+
+    // Tombol usil di halaman 3
+    const btnNggak = document.getElementById("btn-nggak");
+    const teaseArea = document.getElementById("teaseArea");
+    const teaseTexts = [
+      "Nggak ah 😜",
+      "Yakin nggak? 🤨",
+      "Salah tombol tuh!",
+      "Coba kejar lagi 🏃‍♂️",
+      "Nggak bisa dipencet~"
+    ];
+    let teaseCount = 0;
+
+    function dodgeButton() {
+      const areaRect = teaseArea.getBoundingClientRect();
+      const maxX = Math.max(0, areaRect.width - btnNggak.offsetWidth - 16);
+      const maxY = Math.max(0, areaRect.height - btnNggak.offsetHeight - 10);
+
+      const randX = Math.floor(Math.random() * maxX) - maxX / 2;
+      const randY = Math.floor(Math.random() * maxY) - maxY / 2;
+
+      teaseCount++;
+      btnNggak.textContent = teaseTexts[teaseCount % teaseTexts.length];
+      btnNggak.style.transform = `translate(${randX}px, ${randY}px)`;
+    }
+
+    function resetTeaseButton() {
+      teaseCount = 0;
+      btnNggak.textContent = teaseTexts[0];
+      btnNggak.style.transform = "translate(0, 0)";
+    }
+
+    btnNggak.addEventListener("mouseenter", dodgeButton);
+    btnNggak.addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      dodgeButton();
+    });
+    btnNggak.addEventListener("click", (e) => {
+      e.preventDefault();
+      dodgeButton();
+    });
+
+    // Dekorasi hati melayang
+    const heartsBg = document.getElementById("heartsBg");
+    const heartSymbols = ["💛", "✨", "🤍", "🌼"];
+    for (let i = 0; i < 14; i++) {
+      const el = document.createElement("span");
+      el.className = "floating-heart";
+      el.textContent = heartSymbols[i % heartSymbols.length];
+      el.style.left = `${Math.random() * 100}%`;
+      el.style.animationDuration = `${7 + Math.random() * 7}s`;
+      el.style.animationDelay = `${Math.random() * 6}s`;
+      el.style.fontSize = `${14 + Math.random() * 12}px`;
+      heartsBg.appendChild(el);
+    }
+  </script>
+</body>
+</html>
